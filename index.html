@@ -1,0 +1,181 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manabi Voyage</title><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#6c5ce7"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f1fb;--c:rgba(255,255,255,.82);--t:#23233a;--m:#74748c;--p:#6c5ce7;--b:rgba(120,110,190,.2);--sh:0 8px 28px rgba(80,60,160,.12);--g:linear-gradient(135deg,#6c5ce7,#a855f7 55%,#ff6b9d)}
+@media(prefers-color-scheme:dark){:root{--bg:#10101c;--c:rgba(32,32,54,.84);--t:#ececf8;--m:#9a9ab8;--b:rgba(160,150,230,.22);--sh:0 8px 28px rgba(0,0,0,.45)}button,input,select,textarea{background:rgba(255,255,255,.06)!important}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--t);font:15px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 8% -5%,rgba(108,92,231,.3),transparent),radial-gradient(500px 400px at 100% 8%,rgba(255,107,157,.22),transparent),radial-gradient(600px 500px at 50% 112%,rgba(56,189,248,.2),transparent)}
+main{max-width:880px;margin:auto;padding:6px 14px 120px}
+.hd{display:flex;align-items:center;gap:12px;max-width:880px;margin:auto;padding:16px 16px 4px}.hd b{font-size:18px;display:block;line-height:1.3}.hd small{color:var(--m)}
+.logo{flex:none;width:44px;height:44px;border-radius:14px;background:var(--g);display:grid;place-items:center;font-size:24px;box-shadow:var(--sh)}
+.card{background:var(--c);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--b);border-radius:22px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+h2,h3,h4{margin:.2em 0 .5em}h3{font-size:17px}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));display:flex;background:var(--c);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--b);border-radius:24px;padding:6px;z-index:5;box-shadow:0 10px 34px rgba(60,40,140,.28)}
+nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:18px;color:var(--m);font-size:10.5px;margin:0;line-height:1.35;box-shadow:none}
+nav button span{font-size:20px;filter:grayscale(.8);transition:.2s}nav .on{background:var(--g);color:#fff}nav .on span{filter:none;transform:translateY(-2px) scale(1.15)}
+button,input,select,textarea{font:inherit;color:var(--t);background:rgba(255,255,255,.6);border:1.5px solid var(--b);border-radius:12px;padding:8px 12px;margin:3px 0;transition:.15s}
+input,textarea{width:100%}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 4px rgba(108,92,231,.18)}
+select{max-width:100%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row input{width:auto}
+button{cursor:pointer}button:hover{transform:translateY(-1px)}button:active{transform:scale(.97)}
+.p{background:var(--g)!important;color:#fff;border:0;font-weight:700;box-shadow:0 6px 16px rgba(108,92,231,.35)}
+.warn{background:linear-gradient(90deg,rgba(255,93,93,.14),rgba(255,170,70,.1));border-left:4px solid #ff5d5d;border-radius:12px;padding:10px 12px;font-weight:700;color:#e04848}
+.err{color:#e04848}.m{color:var(--m);font-size:13px}
+.big{font-size:52px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:10px 0;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.kpi div{border-radius:18px;padding:12px 8px;text-align:center;color:#fff;font-size:12px;box-shadow:var(--sh)}
+.kpi div:nth-child(1){background:linear-gradient(135deg,#6c5ce7,#8e7dff)}.kpi div:nth-child(2){background:linear-gradient(135deg,#0ea5e9,#38bdf8)}.kpi div:nth-child(3){background:linear-gradient(135deg,#f59e0b,#fb7185)}.kpi div:nth-child(4){background:linear-gradient(135deg,#10b981,#34d399)}
+.kpi b{display:block;font-size:20px}.kpi em{font-style:normal;display:block;font-size:22px}
+.bar{height:14px;border-radius:9px;background:rgba(120,110,190,.16);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px;transition:width .6s}
+.it{padding:10px 0;border-bottom:1px dashed var(--b)}.it:last-child{border:0}.dot{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:5px}
+.tli{display:flex;gap:10px;align-items:center}.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ev{border-left:4px solid var(--p);padding-left:12px}.ev .big{text-align:left;letter-spacing:0}
+.auth{max-width:420px;padding-top:7vh}.auth .logo{width:68px;height:68px;font-size:36px;margin:0 auto 8px}.auth h2,.auth .m{text-align:center}
+.seg{display:flex;background:rgba(120,110,190,.14);border-radius:14px;padding:4px;margin:12px 0}.seg button{flex:1;border:0;background:none;margin:0}.seg .on{background:var(--c);box-shadow:var(--sh);font-weight:700}
+#go{width:100%;margin-top:8px;padding:11px}#bd{display:block;margin:12px auto;box-shadow:var(--sh);border-radius:18px}
+#ts{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:rgba(30,30,50,.92);color:#fff;padding:9px 18px;border-radius:22px;z-index:9;box-shadow:var(--sh)}
+[data-d],[data-s]{cursor:pointer}dialog{max-width:640px;width:92%;background:var(--c);backdrop-filter:blur(14px);color:var(--t);border:1px solid var(--b);border-radius:20px}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}#v>*,.auth .card{animation:up .4s both}#v>*:nth-child(2){animation-delay:.07s}#v>*:nth-child(3){animation-delay:.14s}
+.lg{height:46px;background:#fff;border-radius:14px;padding:5px 12px;box-shadow:var(--sh)}.lg2{display:block;width:100%;max-width:300px;margin:0 auto 6px;background:#fff;border-radius:14px;padding:8px}
+.lks{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.lks a{font-size:12px;text-decoration:none;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:20px;padding:4px 12px;box-shadow:var(--sh)}.lks a:hover{border-color:var(--p)}
+#al{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 16px;border-radius:22px;z-index:20;box-shadow:var(--sh);white-space:nowrap}#al .p{background:#fff!important;color:#6c5ce7}
+dialog{max-height:86vh;overflow:auto}dialog h4{margin:1.1em 0 .1em}dialog p{margin:.2em 0;font-size:14px}.tmh{position:sticky;top:-16px;background:var(--bg);padding:8px 0;z-index:1}
+</style></head><body><div id="app"></div><div id="ts" hidden></div><div id="al" hidden><b>⏰ 時間です！</b> <button class="p" id="alx">アラームを止める</button></div><dialog id="tm"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== 設定 ===== */
+const SB_URL='https://lmsltsroicnapujzesio.supabase.co',sb_publishable_FZ6dmJtR4Ulc7Ozk4qz-_w_ZpSp_b6N='ここにSupabaseのpublishable keyを貼る';
+const SUBJ=['国語','数学','英語','化学','生物','物理','歴史','地理','公共・政経','保健','家庭','その他','課題'];
+const DEF={国語:'古文単語315,基礎現代文,基礎古典,体系古典文法,古典文法クリアノート,古典文法演習ドリル,漢文句法演習ドリル,漢文句法演習ノート,新明説漢文,現代文教科書,古典教科書',数学:'青チャート数I・A,青チャート数II・B・C,青チャート数III・C,4STEP数I・A,4STEP数II・B・C,4STEP数III・C,数I・A教科書,数II・B・C教科書,数III・C教科書,プリント',英語:'Heartening,Cutting Edge,LEAP,激戦！英単語,Evergreen本冊,Evergreen 30Grammarsテキスト,Evergreen 30Grammarsワークブック,Active Listening,プリント',化学:'EXCEL,教科書,プリント',生物:'教科書,プリント,リードα',物理:'教科書,プリント',歴史:'教科書,歴史総合図説シンフォニア,プリント,ウィニングコンパス歴史総合',地理:'教科書,プリント,10分間テスト,ニューコンパス,地理資料COMPLETE','公共・政経':'教科書,プリント',保健:'教科書,保健図説,プリント',家庭:'教科書,プリント'};
+const PAL=['#e6194b','#3cb44b','#ffe119','#4363d8','#f58231','#911eb4','#46f0f0','#f032e6','#bcf60c','#fabebe','#008080','#e6beff','#9a6324','#fffac8','#800000','#aaffc3','#808000','#ffd8b1','#000075','#808080'];
+/* ===== 共通 ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ds=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>ds(new Date());
+const fm=m=>(m/60|0)+'時間'+m%60+'分',f2=n=>String(n).padStart(2,'0'),ft=ms=>{const s=Math.floor(ms/1e3);return f2(s/3600|0)+':'+f2(s%3600/60|0)+':'+f2(s%60)};
+const toast=m=>{const e=$('#ts');e.textContent=m;e.hidden=0;setTimeout(()=>e.hidden=1,2500)};
+let me,recs=[],mats=[],cur='rec';
+const LK='<div class=lks><a href="https://sirius-tool.github.io/tknavi" target=_blank rel=noopener title="課題や範囲表を一括管理">📋 たちこくナビ</a><a href="https://sirius-tool.github.io/tknavi-neo" target=_blank rel=noopener title="試験の練習問題を解ける">📝 たちこくナビneo</a></div>';
+async function api(a,d={}){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,t:localStorage.t,...d})});const j=await r.json().catch(()=>({}));if(r.status===401&&a!=='login'){delete localStorage.t;authView();throw Error('要ログイン')}if(!r.ok)throw Error(j.error||'通信エラー');return j}
+const mlist=s=>s==='課題'?tasks.map(t=>t.title):[...new Set([...(DEF[s]||'').split(',').filter(Boolean),...mats.filter(m=>m.subject===s).map(m=>m.name)])].sort((a,b)=>a.localeCompare(b,'ja'));
+const lab=r=>r.subject+(r.material?'｜'+r.material:'');
+const TOS=[['第1条（適用）','本規約は、Manabi Voyage（以下「本サービス」）の利用条件を定めるものです。新規登録をした時点で、本規約およびプライバシーポリシーに同意したものとみなします。'],['第2条（アカウント）','・ユーザーIDは8文字以内の英数字とアンダーバー、パスワードは英数字・記号で登録します。<br>・ID・パスワードは利用者自身の責任で管理してください。第三者に使わせたり、教えたりしないでください。<br>・ID・パスワードの管理不十分や第三者の使用によって生じた損害について、運営者は責任を負いません。'],['第3条（ユーザー名・プロフィール）','・ユーザー名・プロフィールは他の利用者の目に触れることがあります。卑猥・暴力的な語句、他人を不快にさせる表現は使えません（システムで自動的に制限する場合があります）。<br>・本名、住所、電話番号、メールアドレス、学校名・学年など、個人が特定される情報は書き込まないでください。<br>・運営者は、不適切と判断したユーザー名・プロフィールの変更を求め、または変更・削除できるものとします。'],['第4条（学習記録）','・学習時間は正直に記録してください。虚偽の記録は、利用者自身の学習の役に立ちません。<br>・1日の学習時間の合計は24時間を超えて記録できません。<br>・学習記録（科目・教材・時間・日付）は、他の利用者が見られるタイムラインに表示されます。自分の記録は画面から削除できます。'],['第5条（禁止事項）','次の行為を禁止します。<br>・法令または公序良俗に反する行為<br>・誹謗中傷、差別、いじめ、嫌がらせ、脅迫にあたる行為<br>・卑猥・暴力的な内容の投稿<br>・他人へのなりすまし、他人の個人情報の掲載<br>・不正アクセス、脆弱性の悪用、自動化プログラムによる大量アクセスなど、サーバーに過度な負荷をかける行為<br>・五目並べでの嫌がらせ目的の利用、不正な操作<br>・運営者の許可のない営利目的の利用・宣伝<br>・その他、運営者が不適切と判断する行為'],['第6条（五目並べ）','・1台での対戦と、オンラインでの対戦ができます。オンライン対戦では、相手にユーザー名が表示されます。<br>・通信状況により、対局が中断したり、盤面が正しく表示されない場合があります。<br>・「待った」は、直前に自分が打った手を戻す機能で、相手の承認は必要ありません。<br>・優勢度の分析は簡易的な目安であり、勝敗を保証するものではありません。'],['第7条（外部サービス・リンク）','・課題一覧・テスト日程は、外部サイト「たちこくナビ」が管理するデータを取得して表示しています。内容の正確性・最新性は保証できないため、重要な期限や日程は必ず元のサイトで確認してください。<br>・本サービスから外部サイトへのリンク先の内容について、運営者は責任を負いません。'],['第8条（権利）','・本サービスのロゴ、デザイン、プログラムなどの権利は、運営者または正当な権利者に帰属します。<br>・利用者が入力した内容の権利は利用者に残ります。ただし、本サービスの運営に必要な範囲で、保存・表示することを許諾したものとします。'],['第9条（サービスの変更・中断・終了）','運営者は、事前の通知なく、本サービスの内容を変更し、一時的に中断し、または終了できます。これによって生じた損害について、運営者は責任を負いません。'],['第10条（利用停止・削除）','利用者が本規約に違反した場合、運営者は、事前の通知なく、投稿内容の削除、アカウントの利用停止・削除を行うことができます。'],['第11条（免責）','・本サービスは現状のまま提供され、動作の継続、不具合のないこと、データが失われないことを保証しません。<br>・本サービスの利用や利用不能によって生じた損害（学習成果、データの消失、第三者とのトラブルなど）について、運営者は、法令上免れない場合を除き責任を負いません。<br>・利用者間のトラブルは、当事者同士で解決してください。'],['第12条（規約の変更）','運営者は、必要に応じて本規約を変更できます。変更後に本サービスを利用した場合は、変更後の規約に同意したものとみなします。'],['第13条（準拠法・管轄）','本規約は日本法に従い、本サービスに関する紛争は、日本国内の裁判所を管轄とします。']],PRV=[['1. 基本方針','Manabi Voyage（以下「本サービス」）の運営者は、利用者の情報を、このポリシーに従って適切に取り扱います。'],['2. 取得する情報','・登録情報：ユーザーID、パスワード（ハッシュ化して保存し、運営者にも元のパスワードは分かりません）、ユーザー名、プロフィール<br>・学習記録：日付、科目、教材名、学習時間、週の目標時間<br>・五目並べ：部屋番号、着手の記録、対戦者のID<br>・端末内に保存する情報：ログイン状態、タイマー・ストップウォッチの計測状態<br>・通信情報：IPアドレスなど。ホスティング事業者が、障害対応や不正対策のため自動的に記録する場合があります。<br>メールアドレス、本名、位置情報、連絡先は取得しません。'],['3. 利用目的','・本人確認とサービスの提供<br>・学習記録の保存、集計、レポート表示、共有<br>・五目並べの対戦の提供<br>・不正利用の防止、不具合の調査、規約違反への対応<br>・サービスの改善'],['4. 公開される情報','・ユーザー名と学習記録（日付・科目・教材・時間）は、タイムラインを通じて、ログインしている他の利用者に公開されます。<br>・オンライン対戦では、対戦相手にユーザー名が表示されます。<br>・プロフィール文は、他の利用者に表示される場合があります。<br>・週の目標、達成率、連続記録は、本人の画面にのみ表示されます。<br>公開されて困る内容、また個人が特定される情報は、ユーザー名・プロフィールに入力しないでください。'],['5. 外部サービスの利用','本サービスは、次の外部サービスを利用しています。情報の一部は、日本国外のサーバーで取り扱われる場合があります。<br>・Neon：データベース（登録情報・学習記録・対戦情報の保存）<br>・Vercel：サイトの配信とサーバー処理<br>・Supabase：課題・テスト日程の取得と自動更新（本サービスから、利用者の個人情報は送信しません）<br>・Google Fonts：文字フォントの読み込み（その際、IPアドレスなどがGoogleに送信されます）<br>リンク先の「たちこくナビ」「たちこくナビneo」などでの情報の取り扱いは、各サイトの定めに従います。'],['6. 端末内への保存','Cookieは使用していません。ブラウザのローカルストレージに、ログイン状態とタイマーの計測状態を保存します。ログアウトすると、ログイン状態などは削除されます。ブラウザの設定から削除することもできます。なお現時点では、広告配信やアクセス解析のツールは使用していません。'],['7. 第三者への提供','次の場合を除き、利用者の情報を第三者に提供しません。<br>・利用者本人の同意がある場合<br>・法令に基づく場合<br>・人の生命、身体、財産を守るために必要で、本人の同意を得ることが困難な場合<br>・上記5の外部サービスに、サービス運営のために取り扱いを任せる場合'],['8. 安全管理','パスワードはハッシュ化して保存し、通信は暗号化（HTTPS）しています。ただし、完全な安全性を保証することはできません。他のサービスと同じパスワードを使い回さないでください。'],['9. 保存期間','アカウントと学習記録は、削除の依頼がある、またはサービスを終了するまで保存します。学習記録は、利用者自身が画面から個別に削除できます。'],['10. 開示・訂正・削除','・ユーザー名・プロフィール・パスワードは、設定画面でいつでも変更できます。<br>・登録情報の開示、アカウントと学習記録のすべての削除を希望する場合は、下記の連絡先へご連絡ください。ユーザーIDなどで本人確認をしたうえで、対応します。'],['11. 未成年の利用者','学生の方の利用を想定しています。利用にあたっては、保護者の方とも本規約・ポリシーを確認してください。また、個人が特定される情報を入力しないでください。'],['12. ポリシーの変更','必要に応じて、このポリシーを変更します。変更後に本サービスを利用した場合は、変更後の内容に同意したものとみなします。'],['13. お問い合わせ','運営者：[連絡先を記入]']];
+function showTerms(){const r=a=>a.map(([h,t])=>`<h4>${h}</h4><p>${t}</p>`).join('');
+$('#tm').innerHTML=`<div class="row tmh"><button id=t1 class=p>利用規約</button><button id=t2>プライバシーポリシー</button></div><h3 id=s1>利用規約</h3><p class=m>制定日：2026年12月12日</p>${r(TOS)}<h3 id=s2 style=margin-top:28px>プライバシーポリシー</h3><p class=m>制定日：2026年12月12日</p>${r(PRV)}<form method=dialog style=margin-top:20px><button class=p>閉じる</button></form>`;
+$('#t1').onclick=()=>$('#s1').scrollIntoView({behavior:'smooth'});$('#t2').onclick=()=>$('#s2').scrollIntoView({behavior:'smooth'});$('#tm').showModal();$('#tm').scrollTop=0}
+/* ===== 認証 ===== */
+function authView(){clearInterval(G.iv);$('#app').innerHTML=`<main class=auth><div class=card><img class=lg2 src=logo.png alt="Manabi Voyage"><p class=m>コツコツ記録して、息抜きに一局。</p><div class=seg><button id=a1 class=on>ログイン</button><button id=a2>新規登録</button></div>
+<input id=ui placeholder="ユーザーID（8文字以内・英数字と_）" maxlength=8 autocomplete=username><input id=pw type=password placeholder="パスワード（英数字・記号 6文字以上）" autocomplete=current-password>
+<label id=ag hidden><input type=checkbox id=ck style="width:auto"> <a href=# id=tr>利用規約・プライバシーポリシー</a>に同意する</label><div><button id=go class=p>ログイン</button></div><p id=er class=err></p></div><div class=lks style=justify-content:center;margin-top:14px>${LK}</div></main>`;
+let reg=0;$('#a1').onclick=$('#a2').onclick=e=>{reg=e.target.id==='a2';$('#a1').classList.toggle('on',!reg);$('#a2').classList.toggle('on',reg);$('#ag').hidden=!reg;$('#go').textContent=reg?'登録する':'ログイン'};
+$('#go').onclick=async()=>{try{if(reg&&!$('#ck').checked)throw Error('利用規約・プライバシーポリシーへの同意が必要です');const r=await api(reg?'reg':'login',{id:$('#ui').value,pw:$('#pw').value});localStorage.t=r.token;boot()}catch(e){$('#er').textContent=e.message}};
+$('#tr').onclick=e=>{e.preventDefault();showTerms()}}
+const profForm=()=>`<div class=card><h3>ユーザー名・プロフィール</h3><p class=m>ほかの人と学習記録を共有したい場合は分かりやすい名前にすることをお勧めします。もちろん普通にニックネームでも構いません。</p><input id=nm maxlength=20 placeholder="ユーザー名（必須・20字以内）" value="${esc(me.name)}"><textarea id=bi maxlength=100 rows=3 placeholder="プロフィール（任意・100字以内）">${esc(me.bio)}</textarea><button class=p id=ps>保存</button><p id=pe class=err></p></div>`;
+function bindProf(first){$('#ps').onclick=async()=>{try{await api('prof',{name:$('#nm').value,bio:$('#bi').value});me.name=$('#nm').value.trim();me.bio=$('#bi').value.trim();toast('保存しました');if(first)appView()}catch(e){$('#pe').textContent=e.message}}}
+async function boot(){if(!localStorage.t)return authView();try{me=(await api('me')).me;if(!me.name){$('#app').innerHTML='<main><h2>はじめに</h2>'+profForm()+'</main>';return bindProf(1)}appView()}catch{}}
+const TABS=[['rec','✏️','記録'],['rep','📊','レポート'],['tl','💬','みんな'],['sch','📅','日程'],['gm','⚫','五目'],['st','⚙️','設定']];
+async function appView(){$('#app').innerHTML=`<header class=hd><img class=lg src=logo.png alt="Manabi Voyage">${LK}</header><main id=v></main><nav>${TABS.map(t=>`<button data-t=${t[0]}><span>${t[1]}</span>${t[2]}</button>`).join('')}</nav>`;
+$('nav').onclick=e=>{const t=e.target.closest('button');t&&go(t.dataset.t)};if(!sb)initSB();
+try{[mats,recs]=await Promise.all([api('mats').then(r=>r.mats),loadRecs()])}catch{}go('rec')}
+async function loadRecs(){const d=new Date();d.setDate(d.getDate()-400);recs=(await api('recs',{from:ds(d)})).recs;return recs}
+function go(t){cur=t;clearInterval(G.iv);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));({rec:recView,rep:repView,tl:tlView,sch:schView,gm:gmView,st:stView})[t]()}
+/* ===== 記録 ===== */
+let T={run:0,base:0,t0:0,m:'m',tg:25,sj:'',mt:''};try{Object.assign(T,JSON.parse(localStorage.mv_t||'{}'))}catch{}const el=()=>T.base+(T.run?Date.now()-T.t0:0);
+const persist=()=>{try{const{run,base,t0,m,tg,sj,mt}=T;localStorage.mv_t=JSON.stringify({run,base,t0,m,tg,sj,mt})}catch{}};
+const AL=new Audio('alarm.mp3');AL.loop=true;let wl=0,wlk,aud,alT;
+let W2;try{W2=new Worker(URL.createObjectURL(new Blob(['let i;onmessage=e=>{clearInterval(i);if(e.data)i=setInterval(()=>postMessage(0),500)}'])));W2.onmessage=()=>tick()}catch{W2={postMessage(d){clearInterval(W2.i);if(d)W2.i=setInterval(tick,500)}}}
+function silent(){const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function keep(on){if(on){if(!aud){aud=new Audio(silent());aud.loop=true}aud.play().catch(()=>{});W2.postMessage(1);try{navigator.mediaSession.metadata=new MediaMetadata({title:'勉強中…',artist:'Manabi Voyage',artwork:[{src:'icon.png',sizes:'192x192',type:'image/png'}]})}catch{}}else{aud&&aud.pause();W2.postMessage(0)}wake()}
+async function wake(){try{if(wl&&T.run&&!document.hidden){if(!wlk||wlk.released)wlk=await navigator.wakeLock.request('screen')}else if(wlk){wlk.release();wlk=null}}catch{}}
+function unlock(){AL.muted=true;AL.play().then(()=>{AL.pause();AL.currentTime=0;AL.muted=false}).catch(()=>AL.muted=false);try{Notification.permission==='default'&&Notification.requestPermission()}catch{}}
+function ring(){AL.muted=false;AL.currentTime=0;AL.play().catch(()=>{});$('#al').hidden=0;clearTimeout(alT);alT=setTimeout(stopAl,9e4);try{navigator.vibrate([500,200,500,200,500])}catch{}try{Notification.permission==='granted'&&new Notification('Manabi Voyage',{body:'設定時間になりました！',icon:'icon.png'})}catch{}}
+function stopAl(){AL.pause();AL.currentTime=0;$('#al').hidden=1}
+
+function recView(){$('#v').innerHTML=`<div class=card><p class=warn>必ず正直に勉強時間を書いてください。嘘の勉強時間を書いたところで無意味です。現実と向き合ってください。</p>
+<div class=row><select id=md><option value=m>①手動記録<option value=t>②タイマー<option value=s>③ストップウォッチ</select><input type=date id=dy value="${today()}" max="${today()}"></div>
+<div class=row><select id=sj>${SUBJ.map(s=>`<option>${s}`).join('')}</select><select id=mt></select><button id=am>＋教材を追加</button></div><div id=pn></div></div><div class=card><h3>最近の記録</h3><div id=rl></div></div>`;
+const fill=()=>{$('#mt').innerHTML='<option value="">（内容なし）'+mlist($('#sj').value).map(m=>`<option>${esc(m)}`).join('')};fill();$('#sj').onchange=()=>{fill();T.sj=$('#sj').value;T.mt='';persist()};$('#mt').onchange=()=>{T.mt=$('#mt').value;persist()};if(T.sj){$('#sj').value=T.sj;fill();$('#mt').value=T.mt}
+$('#am').onclick=async()=>{const s=$('#sj').value;if(s==='課題')return toast('課題は日程・課題タブの一覧から選びます');const n=prompt(s+'に追加する教材名');if(!n||!n.trim())return;try{await api('addmat',{subject:s,name:n});mats.push({subject:s,name:n.trim()});fill();$('#mt').value=n.trim()}catch(e){toast(e.message)}};
+$('#md').value=T.m;$('#md').onchange=()=>{if(T.run){$('#md').value=T.m;return toast('動作中は切り替えられません')}T={...T,base:0,t0:0,m:$('#md').value};persist();pn()};pn();list()}
+function list(){$('#rl').innerHTML=recs.slice(0,15).map(r=>`<div class=it>${r.day} ｜ ${esc(lab(r))} ｜ ${fm(r.minutes)} <button data-x=${r.id}>削除</button></div>`).join('')||'<p class=m>まだ記録がありません</p>';
+$('#rl').onclick=async e=>{const id=e.target.dataset.x;if(id&&confirm('削除しますか？')){await api('del',{id});await loadRecs();list()}}}
+async function save(min){if(min<1)return toast('1分未満は記録できません');try{await api('rec',{subject:$('#sj').value,material:$('#mt').value,minutes:min,day:$('#dy').value});T={...T,run:0,base:0,t0:0};persist();await loadRecs();toast(fm(min)+' 記録しました');pn();list()}catch(e){toast(e.message)}}
+function pn(){const m=$('#md').value;T.m=m;
+if(m==='m'){$('#pn').innerHTML=`<input type=number id=hh min=0 max=24 value=0 style=width:70px>時間 <input type=number id=mm min=0 max=59 value=30 style=width:70px>分 <button class=p id=sv>記録する</button>`;$('#sv').onclick=()=>save(($('#hh').value|0)*60+($('#mm').value|0));return}
+$('#pn').innerHTML=(m==='t'?`目標 <input type=number id=tg min=1 max=1440 value=${T.tg} style=width:80px>分`:'')+`<div id=dp class=big>00:00:00</div><div class=row style=justify-content:center><button class=p id=go>開始</button><button id=fin>記録して終了</button><button id=rs>リセット</button></div><label class=m><input type=checkbox id=wl style=width:auto ${wl?'checked':''}> 計測中は画面を消さない</label><p class=m>画面を閉じたりスリープしても、経過時間は正確に計測されます。</p>`;
+if(m==='t')$('#tg').oninput=()=>{if(!T.run){T.tg=Math.max(1,Math.min(1440,$('#tg').value|0));persist()}tick()};
+$('#go').onclick=()=>{unlock();if(T.run){T.base=el();T.run=0;keep(0)}else{if(m==='t'){T.tg=Math.max(1,Math.min(1440,$('#tg').value|0));if(T.base>=T.tg*6e4)return toast('リセットしてください')}T.sj=$('#sj').value;T.mt=$('#mt').value;T.t0=Date.now();T.run=1;keep(1)}persist();tick()};
+$('#fin').onclick=()=>{T.base=el();T.run=0;keep(0);persist();save(Math.round(T.base/6e4))};
+$('#rs').onclick=()=>{T.run=0;T.base=0;keep(0);persist();tick()};$('#wl').onchange=e=>{wl=e.target.checked;wake()};tick()}
+function tick(){const e=el(),g=T.tg*6e4;
+if(T.m==='t'&&T.run&&e>=g){const late=e-g;T.base=g;T.run=0;keep(0);persist();late<12e4?ring():toast('タイマーは終了しています')}
+else if(T.m==='s'&&T.run&&e>=864e5){T.base=864e5;T.run=0;keep(0);persist();toast('24時間に達したため停止しました')}
+const d=$('#dp'),v=ft(T.m==='t'?Math.max(0,g-el()):el());if(d&&$('#md')&&$('#md').value===T.m)d.textContent=v;const b=$('#go');if(b)b.textContent=T.run?'一時停止':'開始';
+document.title=T.run?v+' | Manabi Voyage':'Manabi Voyage'}
+/* ===== レポート ===== */
+let W=0;const mon=o=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+o*7);return d};
+const sum=a=>a.reduce((s,r)=>s+r.minutes,0);
+function repView(){const days=[...Array(7)].map((_,i)=>{const d=mon(W);d.setDate(d.getDate()+i);return ds(d)}),rd=[...Array(7)].map((_,i)=>{const d=mon(0);d.setDate(d.getDate()+i);return ds(d)});
+const wr=recs.filter(r=>days.includes(r.day)),tw=sum(recs.filter(r=>rd.includes(r.day))),tm=sum(recs.filter(r=>r.day.startsWith(today().slice(0,7)))),goal=me.goal||0;
+const set=new Set(recs.map(r=>r.day));let st=0;const d=new Date();if(!set.has(ds(d)))d.setDate(d.getDate()-1);while(set.has(ds(d))){st++;d.setDate(d.getDate()-1)}
+const keys=[...new Set(recs.map(lab))].sort(),col=k=>PAL[keys.indexOf(k)%20];
+const dt=days.map(x=>wr.filter(r=>r.day===x)),mx=Math.max(60,...dt.map(sum));let bars='';
+dt.forEach((a,i)=>{let y=240;const by={};a.forEach(r=>by[lab(r)]=(by[lab(r)]||0)+r.minutes);Object.entries(by).forEach(([k,m])=>{const h=m/mx*220;y-=h;bars+=`<rect data-d="${days[i]}" data-k="${esc(k)}" x=${50+i*90} y=${y} width=60 height=${h} fill=${col(k)} stroke="#fff"/>`});bars+=`<text x=${80+i*90} y=258 text-anchor=middle fill=currentColor>${'月火水木金土日'[i]}</text>`});
+const bs={};wr.forEach(r=>bs[r.subject]=(bs[r.subject]||0)+r.minutes);const tot=sum(wr);let ang=-Math.PI/2,pie='';const ents=Object.entries(bs);
+ents.forEach(([s,m])=>{const a2=ang+m/tot*2*Math.PI,P=a=>[100+90*Math.cos(a),100+90*Math.sin(a)],[x1,y1]=P(ang),[x2,y2]=P(a2),c=PAL[SUBJ.indexOf(s)%20];
+pie+=ents.length===1?`<circle data-s="${s}" cx=100 cy=100 r=90 fill=${c}/>`:`<path data-s="${s}" fill=${c} stroke="#fff" d="M100 100L${x1} ${y1}A90 90 0 ${m/tot>.5?1:0} 1 ${x2} ${y2}Z"/>`;ang=a2});
+$('#v').innerHTML=`<div class=card><div class=kpi><div><em>🔥</em>今週<b>${fm(tw)}</b></div><div><em>📆</em>今月<b>${fm(tm)}</b></div><div><em>🎯</em>週目標達成率<b>${goal?Math.round(tw/goal*100)+'%':'—'}</b></div><div><em>⚡</em>連続記録<b>${st}日</b></div></div>
+<div class=bar style=margin:10px 0><i style="width:${goal?Math.min(100,tw/goal*100):0}%"></i></div><div class=row>週の目標 <input type=number id=gh min=0 step=0.5 value=${goal/60} style=width:90px>時間 <button id=gs>設定</button></div></div>
+<div class=card><div class=row><button id=pv>◀</button><b>${days[0]} 〜 ${days[6]}</b><button id=nx>▶</button><span class=m>合計 ${fm(tot)}</span></div>
+<div id=rp><svg viewBox="0 0 700 270" width=100% font-size=12><line x1=45 y1=240 x2=690 y2=240 stroke=#999 /><text x=45 y=24 text-anchor=end fill=currentColor>${(mx/60).toFixed(1)}h</text>${bars}</svg>
+<div class=m>棒をタップすると、その日の内訳が見られます。</div><h4>教科の割合</h4>${tot?`<div class=row><svg viewBox="0 0 200 200" width=200>${pie}</svg><div>${ents.map(([s,m])=>`<div data-s="${s}"><span class=dot style="background:${PAL[SUBJ.indexOf(s)%20]}"></span>${s} ${Math.round(m/tot*100)}%（${fm(m)}）</div>`).join('')}</div></div>`:'<p class=m>この週の記録はありません</p>'}
+<div id=dt class=it></div></div></div>`;
+$('#pv').onclick=()=>{W--;repView()};$('#nx').onclick=()=>{W++;repView()};$('#gs').onclick=async()=>{me.goal=Math.round($('#gh').value*60);await api('goal',{goal:me.goal});repView()};
+$('#rp').onclick=e=>{const t=e.target.closest('[data-d],[data-s]');if(!t)return;let h='';
+if(t.dataset.d){const a=wr.filter(r=>r.day===t.dataset.d);h=`<b>${t.dataset.d}（${fm(sum(a))}）</b>`+a.map(r=>`<div><span class=dot style="background:${col(lab(r))}"></span>${esc(lab(r))} ${fm(r.minutes)}</div>`).join('')}
+else{const a=wr.filter(r=>r.subject===t.dataset.s),by={};a.forEach(r=>by[r.material||'（内容なし）']=(by[r.material||'（内容なし）']||0)+r.minutes);h=`<b>${t.dataset.s}の内訳（${fm(sum(a))}）</b>`+Object.entries(by).map(([k,m])=>`<div>${esc(k)} ${fm(m)}</div>`).join('')}
+$('#dt').innerHTML=h}}
+/* ===== タイムライン ===== */
+async function tlView(){$('#v').innerHTML='<div class=card><div class=row><h3 style=margin:0>みんなの勉強記録</h3><button id=rf>更新</button></div><div id=tb>読み込み中…</div></div>';
+const L=async()=>{try{const r=(await api('tl')).tl;$('#tb').innerHTML=r.map(x=>`<div class="it tli"><i class=av style="background:${PAL[x.name.charCodeAt(0)%20]}">${esc([...x.name][0])}</i><div><b>${esc(x.name)}</b> さん：${esc(x.subject)}${x.material?'（'+esc(x.material)+'）':''} を <b>${fm(x.minutes)}</b> <span class=m>${x.day}</span></div></div>`).join('')||'<p class=m>まだ記録がありません</p>'}catch(e){$('#tb').textContent=e.message}};$('#rf').onclick=L;L()}
+/* ===== 日程・課題 (Supabase) ===== */
+let sb,tasks=[],events=[],ss='load',ch;
+const D=s=>/^\d{4}-\d\d-\d\d$/.test(s)?s:ds(new Date(s)),dn=s=>Math.round((new Date(D(s)+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
+function initSB(){try{sb=supabase.createClient(SB_URL,SB_KEY)}catch{ss='err';return}loadSB();subSB();addEventListener('online',loadSB)}
+async function loadSB(){try{const[a,b]=await Promise.all([sb.from('tasks').select('title,due'),sb.from('events').select('title,date,end_date,timetable')]);if(a.error||b.error)throw 0;
+tasks=a.data.filter(t=>t.due&&dn(t.due)>-11).sort((x,y)=>new Date(x.due)-new Date(y.due));events=b.data.filter(e=>e.date&&dn(e.end_date||e.date)>=0).sort((x,y)=>D(x.date)<D(y.date)?-1:1);ss='ok'}catch{ss='err'}if(cur==='sch')schView()}
+function subSB(){if(ch)sb.removeChannel(ch);ch=sb.channel('rt').on('postgres_changes',{event:'*',schema:'public',table:'tasks'},loadSB).on('postgres_changes',{event:'*',schema:'public',table:'events'},loadSB).subscribe(s=>{if(s==='SUBSCRIBED')loadSB();if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')setTimeout(subSB,5000)})}
+function schView(){const tt=t=>t==null?'':typeof t==='string'?t:JSON.stringify(t,null,1);
+$('#v').innerHTML=`<div class=card><h3>テストまでの日数</h3>${ss==='load'?'<p>読み込み中…</p>':ss==='err'?'<p class=err>通信エラーが発生しました。再接続を試みています…</p>':events.map(e=>{const n=dn(e.date),on=n<=0;return`<div class="it ev"><b>${esc(e.title)}</b> <span class=m>${D(e.date)}${e.end_date?' 〜 '+D(e.end_date):''}</span><div class=big style=font-size:28px>${on?'実施中':n+'<small>日後</small>'}</div>${e.timetable?`<pre class=m style="white-space:pre-wrap;margin:0">${esc(tt(e.timetable))}</pre>`:''}</div>`}).join('')||'<p class=m>予定されているテストはありません</p>'}</div>
+<div class=card><h3>課題一覧（期日順）</h3>${ss==='load'?'<p>読み込み中…</p>':ss==='err'?'<p class=err>通信エラー</p>':tasks.map(t=>{const n=dn(t.due);return`<div class=it><b>${esc(t.title)}</b><br><span class=m>提出期限 ${new Date(t.due).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric',weekday:'short'})}</span> <b style="color:${n<0?'#d33':n<=2?'#e80':'inherit'}">${n<0?(-n)+'日超過':n===0?'今日':'あと'+n+'日'}</b></div>`}).join('')||'<p>現在、課題はありません</p>'}</div>`}
+/* ===== 五目並べ ===== */
+let G={mode:'',moves:[],id:0,b:'',w:'',bn:'',wn:'',iv:0};const N=15,CS=40,PD=20,myc=()=>G.b===me.id?0:G.w===me.id?1:-1;
+function win(m){if(!m.length)return -1;const B={};m.forEach(([x,y],i)=>B[x+','+y]=i%2);const[x,y]=m[m.length-1],c=B[x+','+y];for(const[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){let n=1;for(const s of[1,-1]){let i=1;while(B[(x+dx*i*s)+','+(y+dy*i*s)]===c){n++;i++}}if(n>=5)return c}return -1}
+function ana(m){const B=Array.from({length:N},()=>Array(N).fill(-1));m.forEach(([x,y],i)=>B[y][x]=i%2);const W=[0,1,6,40,300,1e5],s=[1,1];
+for(let y=0;y<N;y++)for(let x=0;x<N;x++)for(const[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){const ex=x+dx*4,ey=y+dy*4;if(ex>=N||ey<0||ey>=N)continue;const c=[0,0];for(let k=0;k<5;k++){const v=B[y+dy*k][x+dx*k];if(v>=0)c[v]++}if(!c[1]&&c[0])s[0]+=W[c[0]];if(!c[0]&&c[1])s[1]+=W[c[1]]}s[m.length%2]*=1.3;return s[0]/(s[0]+s[1])}
+function gmView(){$('#v').innerHTML=`<div class=card><div class=row><button id=gl>2人で1台</button><button id=gc>オンライン部屋を作る</button><input id=gi placeholder=部屋番号 style=width:100px inputmode=numeric><button id=gj>参加</button></div><div id=gs class=m>モードを選んでください</div></div>
+<canvas id=bd width=600 height=600 style="width:100%;max-width:600px;touch-action:manipulation;border-radius:8px"></canvas><div class=row><button id=gu>待った</button><button id=gr>最初から（ローカル）</button></div>`;
+$('#gl').onclick=()=>{G={mode:'l',moves:[],iv:0};draw()};
+const online=id=>{G={mode:'o',moves:[],id,b:'',w:'',bn:'',wn:'',iv:setInterval(()=>$('#bd')?pull().catch(()=>{}):clearInterval(G.iv),2000)};pull()};
+$('#gc').onclick=async()=>{try{online((await api('gcreate')).id)}catch(e){toast(e.message)}};
+$('#gj').onclick=async()=>{try{online((await api('gjoin',{id:$('#gi').value})).id)}catch(e){toast(e.message)}};
+$('#gr').onclick=()=>{if(G.mode==='l'){G.moves=[];draw()}};
+$('#gu').onclick=async()=>{if(G.mode==='l'){G.moves.pop();draw()}else if(G.mode==='o')try{await api('gundo',{id:G.id,n:G.moves.length});pull()}catch(e){toast(e.message)}};
+$('#bd').onclick=async e=>{if(!G.mode||win(G.moves)>=0)return;const r=e.target.getBoundingClientRect(),k=600/r.width,x=Math.round(((e.clientX-r.left)*k-PD)/CS),y=Math.round(((e.clientY-r.top)*k-PD)/CS);
+if(x<0||y<0||x>14||y>14||G.moves.some(m=>m[0]===x&&m[1]===y))return;
+if(G.mode==='l'){G.moves.push([x,y]);draw()}else{if(!G.w)return toast('相手の参加を待っています');if(myc()!==G.moves.length%2)return toast('相手の手番です');try{await api('gmove',{id:G.id,x,y,n:G.moves.length});pull()}catch(e){toast(e.message)}}};draw()}
+async function pull(){const r=await api('gget',{id:G.id});Object.assign(G,{b:r.black,w:r.white,bn:r.bn,wn:r.wn,moves:r.moves});draw()}
+function draw(){const c=$('#bd');if(!c)return;const g=c.getContext('2d'),bg=g.createLinearGradient(0,0,600,600);bg.addColorStop(0,'#f0cd88');bg.addColorStop(1,'#d8a65a');g.fillStyle=bg;g.fillRect(0,0,600,600);g.strokeStyle='#6b4a1e';g.lineWidth=1.2;
+for(let i=0;i<N;i++){g.beginPath();g.moveTo(PD,PD+i*CS);g.lineTo(PD+14*CS,PD+i*CS);g.moveTo(PD+i*CS,PD);g.lineTo(PD+i*CS,PD+14*CS);g.stroke()}
+g.fillStyle='#6b4a1e';[[3,3],[11,3],[7,7],[3,11],[11,11]].forEach(([x,y])=>{g.beginPath();g.arc(PD+x*CS,PD+y*CS,4,0,7);g.fill()});
+G.moves.forEach(([x,y],i)=>{const cx=PD+x*CS,cy=PD+y*CS,r=g.createRadialGradient(cx-6,cy-6,2,cx,cy,18);if(i%2){r.addColorStop(0,'#fff');r.addColorStop(1,'#c9cedb')}else{r.addColorStop(0,'#666');r.addColorStop(1,'#000')}
+g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=6;g.shadowOffsetY=3;g.beginPath();g.arc(cx,cy,17,0,7);g.fillStyle=r;g.fill();g.restore();
+if(i===G.moves.length-1){g.strokeStyle='#ff3b5c';g.lineWidth=3;g.beginPath();g.arc(cx,cy,6,0,7);g.stroke()}});
+if(!G.mode)return;const w=win(G.moves),p=Math.round(ana(G.moves)*100),o=G.mode==='o',nb=o?G.bn:'黒',nw=o?(G.wn||'（待機中）'):'白',t=G.moves.length%2,nm=[nb,nw];
+$('#gs').innerHTML=`${o?`<b>部屋番号 ${G.id}</b>（相手にこの番号を伝えてください）<br>`:''}●黒：${esc(nb)}　○白：${esc(nw)}<br><b>${w>=0?esc(nm[w])+' の勝ち！':(o&&!G.w?'相手の参加待ち':'手番：'+(t?'○':'●')+esc(nm[t]))}</b>
+<div class=bar style="margin:6px 0;background:#eee"><i style="width:${p}%;background:#111"></i></div>優勢度 ●黒 ${p}% ／ ○白 ${100-p}% → ${Math.abs(p-50)<8?'ほぼ互角':p>50?'黒がやや有利':'白がやや有利'}`}
+/* ===== 設定 ===== */
+function stView(){$('#v').innerHTML=profForm()+`<div class=card><h3>パスワード変更</h3><input id=op type=password placeholder=現在のパスワード><input id=np type=password placeholder="新しいパスワード（英数字・記号）"><button id=cp class=p>変更</button><p id=ce class=err></p></div><div class=card><p>ログイン中：${esc(me.id)}</p><button id=lo>ログアウト</button> <button id=tt>利用規約・プライバシーポリシー</button></div>`;
+bindProf();$('#cp').onclick=async()=>{try{await api('pw',{old:$('#op').value,new:$('#np').value});$('#op').value=$('#np').value='';toast('変更しました')}catch(e){$('#ce').textContent=e.message}};
+$('#lo').onclick=()=>{delete localStorage.t;delete localStorage.mv_t;location.reload()};$('#tt').onclick=showTerms}
+$('#alx').onclick=stopAl;document.addEventListener('visibilitychange',()=>{tick();wake()});if(T.run)W2.postMessage(1);
+boot();
+</script></body></html>
